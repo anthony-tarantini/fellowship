@@ -1,0 +1,21 @@
+gateway:
+  enabled: false
+volumes:
+  proxy: pvc
+containers:
+  proxy:
+    env:
+      values:
+        TZ: America/Chicago
+        IMMICH_URL: http://immich-server:2283
+    image:
+      repository: alangrainger/immich-public-proxy
+    ports:
+      - name: http
+        port: 3000
+    mounts:
+      pvc:
+        proxy: /config
+service:
+  ports:
+    http: 3000

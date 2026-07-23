@@ -1,0 +1,21 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: immich
+spec:
+  releaseName: immich
+  chart:
+    spec:
+      chart: immich
+      sourceRef:
+        kind: HelmRepository
+        name: immich
+        namespace: flux-system
+  interval: 45m
+  values:
+    image:
+      tag: v1.129.0
+  valuesFrom:
+    - kind: ConfigMap
+      name: values
+      valuesKey: immich.yaml

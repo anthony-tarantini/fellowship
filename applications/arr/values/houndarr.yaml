@@ -1,0 +1,26 @@
+gateway:
+  hosts:
+    - name: houndarr
+      hostnames:
+        - hound.arr.tarantini.io
+      port: 8877
+volumes:
+  houndarr-conf: pvc
+services:
+  houndarr:
+    ports:
+      http: 8877
+containers:
+  houndarr:
+    image:
+      repository: ghcr.io/av1155/houndarr
+    ports:
+      - name: http
+        port: 8877
+    mounts:
+      pvc:
+        houndarr-conf: /data
+    env:
+      values:
+        TZ: America/Chicago
+        HOUNDARR_PORT: 8877

@@ -1,0 +1,24 @@
+gateway:
+  enabled: false
+volumes:
+  database: pvc
+containers:
+  maria:
+    image:
+      repository: mariadb
+    mounts:
+      pvc:
+        database: /var/lib/mysql
+    env:
+      secrets:
+        database:
+          MARIADB_ROOT_PASSWORD: password
+          MARIADB_DATABASE: name
+          MARIADB_USER: user
+          MARIADB_PASSWORD: password
+    ports:
+      - name: db
+        port: 3306
+service:
+  ports:
+    db: 3306

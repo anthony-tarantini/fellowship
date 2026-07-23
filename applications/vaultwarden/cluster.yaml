@@ -1,0 +1,52 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: vaultwarden
+spec:
+  instances: 1
+  monitoring:
+    enablePodMonitor: true
+  bootstrap:
+    initdb:
+      database: vaultwarden
+      owner: vaultwarden
+  managed:
+    services:
+      disabledDefaultServices: [ "r", "ro" ]
+    roles:
+      - name: vaultwarden
+        ensure: present
+        login: true
+        superuser: true
+        passwordSecret:
+          name: postgres
+  storage:
+    storageClass: orthanc-retain
+    size: 10Gi
+  backup:
+    barmanObjectStore:
+      destinationPath: s3://pgbackup/
+      endpointURL: http://10.5.1.48:9000
+      s3Credentials:
+        accessKeyId:
+          name: shire-minio
+          key: access-key-id
+        secretAccessKey:
+          name: shire-minio
+          key: secret-access-key
+      wal:
+        compression: gzip
+    retentionPolicy: "7d"
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: vaultwarden-cnpg
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: postgres-cloudnative-pg-edit
+subjects:
+  - kind: ServiceAccount
+    name: vaultwarden-rw
+    namespace: vaultwarden

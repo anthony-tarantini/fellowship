@@ -1,0 +1,94 @@
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: orthanc-retain
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: 10.5.1.6
+  share: /volume1/fellowship
+  subDir: ${pvc.metadata.namespace}/${pvc.metadata.name}
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+allowVolumeExpansion: true
+mountOptions:
+  - hard
+  - nfsvers=4.1
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: orthanc-delete
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: 10.5.1.6
+  share: /volume1/fellowship
+  subDir: ${pvc.metadata.namespace}/${pvc.metadata.name}
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+allowVolumeExpansion: true
+mountOptions:
+  - hard
+  - nfsvers=4.1
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: local-path
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true"
+provisioner: rancher.io/local-path
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Delete
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: local-path-retain
+provisioner: rancher.io/local-path
+volumeBindingMode: WaitForFirstConsumer
+reclaimPolicy: Retain
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: local-path-retain-auto
+provisioner: rancher.io/local-path
+volumeBindingMode: Immediate
+reclaimPolicy: Retain
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: barad-dur-retain
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: 10.5.1.15
+  share: /var/nfs/shared/fellowship/
+  subDir: ${pvc.metadata.namespace}/${pvc.metadata.name}
+reclaimPolicy: Retain
+volumeBindingMode: Immediate
+allowVolumeExpansion: true
+mountOptions:
+  - proto=tcp
+  - hard
+  - nfsvers=3
+  - nolock
+---
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  name: barad-dur-delete
+provisioner: nfs.csi.k8s.io
+parameters:
+  server: 10.5.1.15
+  share: /var/nfs/shared/fellowship/
+  subDir: ${pvc.metadata.namespace}/${pvc.metadata.name}
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+allowVolumeExpansion: true
+mountOptions:
+  - hard
+  - nfsvers=3
+  - nolock
+  - proto=tcp

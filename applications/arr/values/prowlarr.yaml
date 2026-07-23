@@ -1,0 +1,26 @@
+gateway:
+  hosts:
+    - name: prowlarr
+      hostnames:
+        - prowl.arr.tarantini.io
+      port: 9696
+volumes:
+  prowlarr-conf: pvc
+services:
+  prowlarr:
+    ports:
+      http: 9696
+containers:
+  prowlarr:
+    image:
+      repository: lscr.io/linuxserver/prowlarr
+    ports:
+      - name: http
+        port: 9696
+    mounts:
+      pvc:
+        prowlarr-conf: /config
+    env:
+      values:
+        TZ: America/Chicago
+        UMASK: 022

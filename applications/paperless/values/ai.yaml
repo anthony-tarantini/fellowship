@@ -1,0 +1,24 @@
+gateway:
+  enabled: false
+volumes:
+  ai: pvc
+containers:
+  paperless-ai:
+    image:
+      repository: clusterzx/paperless-ai
+    mounts:
+      pvc:
+        ai: /app/data
+    ports:
+      - name: ai
+        port: 3001
+    env:
+      values:
+        PAPERLESS_API_URL: http://paperless:8000/api
+        PAPERLESS_AI_PORT: 3001
+      secrets:
+        environment:
+          PAPERLESS_API_TOKEN: api-token
+service:
+  ports:
+    ai: 3001

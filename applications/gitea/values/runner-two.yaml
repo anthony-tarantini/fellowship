@@ -1,0 +1,48 @@
+gateway:
+  enabled: false
+services:
+  runner-two:
+    ports:
+      cache: 8088
+volumes:
+  runner-two: pvc
+  runner-two-config: configMap
+containers:
+  runner-two:
+    image:
+      repository: docker.io/gitea/act_runner
+    mounts:
+      pvc:
+        runner-two: /data
+      configMap:
+        runner-two-config:
+          path: /config.yaml
+          key: runner-two.yaml
+    env:
+      values:
+        TZ: "America/Chicago"
+        CONFIG_FILE: /config.yaml
+        RUNNER_STATE_FILE: .runner-two
+        DOCKER_HOST: tcp://localhost:2375
+        GITEA_INSTANCE_URL: http://gitea:3000
+        GITEA_RUNNER_NAME: runner-two
+      secrets:
+        action-runners:
+          GITEA_RUNNER_REGISTRATION_TOKEN: runner-one
+    ports:
+      - name: cache
+        port: 8088
+
+  docker:
+    args: ["--tls=false"]
+    securityContext:
+      privileged: true
+    image:
+      repository: docker
+    mounts:
+      pvc:
+        runner-two: /data
+    env:
+      values:
+        TZ: "America/Chicago"
+        DOCKER_TLS_CERTDIR: ""

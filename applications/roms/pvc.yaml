@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: resources
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "orthanc-retain"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: cache
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "orthanc-retain"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: library
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "orthanc-retain"
+  resources:
+    requests:
+      storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: assets
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "orthanc-retain"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: config
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "orthanc-retain"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: database
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "orthanc-retain"
+  resources:
+    requests:
+      storage: 10Gi

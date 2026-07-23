@@ -1,0 +1,43 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: mealie
+spec:
+  instances: 1
+  monitoring:
+    enablePodMonitor: true
+  storage:
+    storageClass: orthanc-retain
+    size: 10Gi
+  managed:
+    services:
+      disabledDefaultServices: [ "r", "ro" ]
+  bootstrap:
+    recovery:
+      source: orthanc-backup
+  externalClusters:
+    - name: orthanc-backup
+      barmanObjectStore:
+        serverName: mealie
+        destinationPath: s3://postgres-backups/
+        endpointURL: http://10.5.1.6:9000
+        s3Credentials:
+          accessKeyId:
+            name: orthanc-minio
+            key: access-key-id
+          secretAccessKey:
+            name: orthanc-minio
+            key: secret-access-key
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: mealie-cnpg
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: postgres-cloudnative-pg-edit
+subjects:
+  - kind: ServiceAccount
+    name: mealie-rw
+    namespace: mealie

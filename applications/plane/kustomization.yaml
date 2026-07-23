@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: plane
+resources:
+  - namespace.yaml
+  - secrets.yaml
+  - cluster.yaml
+  - cache.yaml
+  - release.yaml
+  - routes.yaml
+configMapGenerator:
+  - name: plane-values
+    files:
+      - values/plane.yaml
+generatorOptions:
+  disableNameSuffixHash: true

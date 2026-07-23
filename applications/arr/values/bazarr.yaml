@@ -1,0 +1,39 @@
+gateway:
+  hosts:
+    - name: bazarr
+      hostnames:
+        - baz.arr.tarantini.io
+      port: 6767
+volumes:
+  bazarr-conf: pvc
+  media-1: pvc
+  media-2: pvc
+  media-3: pvc
+  television: pvc
+  movies: pvc
+  usenet: pvc
+  torrent: pvc
+services:
+  bazarr:
+    ports:
+      http: 6767
+containers:
+  bazarr:
+    image:
+      repository: linuxserver/bazarr
+    ports:
+      - name: http
+        port: 6767
+    mounts:
+      pvc:
+        bazarr-conf: /config
+        media-1: /data/media
+        media-2: /adddata/media
+        media-3: /moredata/media
+        television: /barad-dur/tv
+        movies: /barad-dur/movies
+        usenet: /mnt/downloads
+        torrent: /mnt/torrents
+    env:
+      values:
+        TZ: America/Chicago

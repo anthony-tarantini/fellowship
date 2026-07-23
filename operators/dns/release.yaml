@@ -1,0 +1,50 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: external-dns
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: external-dns
+      sourceRef:
+        kind: HelmRepository
+        name: external-dns
+        namespace: flux-system
+      interval: 12h
+  values:
+    fullnameOverride: external-dns-pihole
+    provider:
+      name: webhook
+      webhook:
+        image:
+          repository: ghcr.io/tarantini-io/external-dns-pihole-webhook
+          tag: main
+          pullPolicy: Always
+        env:
+          - name: PIHOLE_SERVER
+            value: http://10.5.1.213:80
+          - name: PIHOLE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: pihole
+                key: password
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http-webhook
+          initialDelaySeconds: 10
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: http-webhook
+          initialDelaySeconds: 10
+          timeoutSeconds: 5
+    extraArgs:
+      - --ignore-ingress-tls-spec
+    policy: sync
+    sources: [ "gateway-httproute", "service" ]
+    txtOwnerId: default
+    txtPrefix: k8s.
+    domainFilters: [ "tarantini.io" ] # replace with your domain

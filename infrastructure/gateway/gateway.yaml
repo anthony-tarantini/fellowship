@@ -1,0 +1,146 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: entryway
+  namespace: kube-system
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    external-dns.alpha.kubernetes.io/target: fellowship.tarantini.io
+spec:
+  infrastructure:
+    annotations:
+      io.cilium/lb-ipam-ips: "10.100.1.254"
+  gatewayClassName: cilium
+  listeners:
+    - name: tarantini
+      protocol: HTTPS
+      port: 443
+      hostname: "*.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: monitoring
+      protocol: HTTPS
+      port: 443
+      hostname: "*.monitoring.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: media
+      protocol: HTTPS
+      port: 443
+      hostname: "*.media.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: books
+      protocol: HTTPS
+      port: 443
+      hostname: "*.books.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: documents
+      protocol: HTTPS
+      port: 443
+      hostname: "*.documents.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: ai
+      protocol: HTTPS
+      port: 443
+      hostname: "*.ai.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: dev
+      protocol: HTTPS
+      port: 443
+      hostname: "*.dev.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: photos
+      protocol: HTTPS
+      port: 443
+      hostname: "*.photos.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: downloads
+      protocol: HTTPS
+      port: 443
+      hostname: "*.downloads.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: fitness
+      protocol: HTTPS
+      port: 443
+      hostname: "*.fitness.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: colanode
+      protocol: HTTPS
+      port: 443
+      hostname: "*.colanode.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: arr
+      protocol: HTTPS
+      port: 443
+      hostname: "*.arr.tarantini.io"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: tarantini-io-tlscert
+      allowedRoutes:
+        namespaces:
+          from: All

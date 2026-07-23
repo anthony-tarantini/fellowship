@@ -1,0 +1,20 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt
+spec:
+  acme:
+    email: homelab@tarantini.io
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt
+    solvers:
+      - dns01:
+          cloudflare:
+            email: tony@tarantini.io
+            apiKeySecretRef:
+              name: cloudflare-creds
+              key: api-key
+        selector:
+          dnsZones:
+            - 'tarantini.io'

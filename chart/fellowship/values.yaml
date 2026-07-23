@@ -1,0 +1,6 @@
+gateway:
+  enabled: true
+  name: entryway
+  namespace: kube-system
+  host:
+    domain: apps

@@ -1,0 +1,22 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: openui
+spec:
+  releaseName: openui
+  chart:
+    spec:
+      chart: fellowship
+      version: 4.0.4
+      sourceRef:
+        kind: HelmRepository
+        name: homelab
+        namespace: flux-system
+  interval: 50m
+  values:
+    tags:
+      openui: v0.9.6
+  valuesFrom:
+    - kind: ConfigMap
+      name: values
+      valuesKey: openui.yaml

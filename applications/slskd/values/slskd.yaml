@@ -1,0 +1,33 @@
+gateway:
+  hosts:
+    - name: slskd
+      hostnames:
+        - slskd.tarantini.io
+      port: 5030
+volumes:
+  app: pvc
+  downloads: pvc
+services:
+  slskd:
+    ports:
+      http: 5030
+containers:
+  slskd:
+    image:
+      repository: slskd/slskd
+    ports:
+      - name: http
+        port: 5030
+    mounts:
+      pvc:
+        app: /app
+        downloads: /downloads
+    env:
+      values:
+        TZ: "America/Chicago"
+        SLSKD_REMOTE_CONFIGURATION: "true"
+      secrets:
+        app:
+          SLSKD_SLSK_USERNAME: username
+          SLSKD_SLSK_PASSWORD: password
+          SLSKD_PASSWORD: admin-password

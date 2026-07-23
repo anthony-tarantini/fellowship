@@ -1,0 +1,26 @@
+controllers:
+  main:
+    containers:
+      trilium:
+        image:
+          repository: triliumnext/notes
+          pullPolicy: IfNotPresent
+
+persistence:
+  data:
+    enabled: true
+    type: persistentVolumeClaim
+    existingClaim: trilium
+
+configini:
+  general:
+    instanceName: "Homelab Trilium"
+    noAuthentication: false
+    noBackup: false
+  network:
+    host: "0.0.0.0"
+    port: 8080
+    https: false
+    certPath: ""
+    keyPath: ""
+    trustedReverseProxy: true

@@ -1,0 +1,40 @@
+gateway:
+  hosts:
+    - name: vaultwarden
+      hostnames:
+        - passwords.tarantini.io
+      port: 4020
+volumes:
+  data: pvc
+service:
+  ports:
+    http: 4020
+containers:
+  vaultwarden:
+    image:
+      repository: vaultwarden/server
+    ports:
+      - name: http
+        port: 4020
+    mounts:
+      pvc:
+        data: /data
+    env:
+      values:
+        ROCKET_PORT: "4020"
+        DOMAIN: "https://passwords.tarantini.io"
+        DISABLE_ADMIN_TOKEN: "false"
+        SMTP_AUTH_STRATEGY: "starttls"
+        SMTP_AUTH_MECHANISM: "Plain"
+        TZ: "America/Chicago"
+        SMTP_PORT: "587"
+      secrets:
+        smtp:
+          SMTP_HOST: host
+          SMTP_FROM: user
+          SMTP_USERNAME: user
+          SMTP_PASSWORD: password
+        postgres:
+          DATABASE_URL: url
+        environment:
+          ADMIN_TOKEN: admin-token

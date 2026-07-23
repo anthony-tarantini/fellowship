@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: socrates-mcp
+  labels:
+    app.kubernetes.io/name: socrates
+    app.kubernetes.io/component: mcp-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: socrates
+      app.kubernetes.io/component: mcp-server
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: socrates
+        app.kubernetes.io/component: mcp-server
+    spec:
+      imagePullSecrets:
+        - name: gitea-registry-creds
+      containers:
+        - name: socrates
+          image: git.tarantini.io/tony/socrates:16cf01ced89b
+          imagePullPolicy: IfNotPresent
+          args: ["mcp", "--transport=http"]
+          ports:
+            - name: http-mcp
+              containerPort: 8081
+          env:
+            - name: SOCRATES_MCP_ADDR
+              value: 0.0.0.0:8081
+            - name: SOCRATES_MCP_PATH
+              value: /mcp
+            - name: SOCRATES_MCP_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: socrates-secrets
+                  key: SOCRATES_MCP_TOKEN
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: socrates-secrets
+                  key: DATABASE_URL
+            - name: EMBED_BACKEND
+              value: ollama
+            - name: EMBED_BASE_URL
+              value: http://ollama:11434
+            - name: EMBED_MODEL
+              value: dengcao/Qwen3-Embedding-0.6B:Q8_0
+            - name: EMBED_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: socrates-secrets
+                  key: EMBED_API_KEY
+                  optional: true
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 10001
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: socrates-mcp
+  labels:
+    app.kubernetes.io/name: socrates
+    app.kubernetes.io/component: mcp-server
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: socrates
+    app.kubernetes.io/component: mcp-server
+  ports:
+    - name: http-mcp
+      port: 8081
+      targetPort: http-mcp

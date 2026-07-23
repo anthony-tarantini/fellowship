@@ -1,0 +1,23 @@
+gateway:
+  hosts:
+    - name: dozzle
+      hostnames:
+        - pods.monitoring.tarantini.io
+      port: 8080
+containers:
+  dozzle:
+    env:
+      values:
+        TZ: America/Chicago
+        DOZZLE_MODE: k8s
+        DOZZLE_HOSTNAME: pod.monitoring.tarantini.io
+        DOZZLE_ENABLE_ACTIONS: true
+    image:
+      repository: amir20/dozzle
+    ports:
+      - name: dozzle
+        port: 8080
+service:
+  ports:
+    dozzle: 8080
+role: pod-viewer-role

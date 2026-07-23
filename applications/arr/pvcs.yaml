@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: prowlarr-conf
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "local-path-retain"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: radarr-conf
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "local-path-retain"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: sonarr-conf
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "local-path-retain"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lidarr-conf
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "local-path-retain"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bazarr-conf
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "local-path-retain"
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: houndarr-conf
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: "local-path-retain"
+  resources:
+    requests:
+      storage: 10Gi

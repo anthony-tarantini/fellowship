@@ -1,0 +1,14 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: cache-system
+spec:
+  releaseName: redis-operator
+  chart:
+    spec:
+      chart: redis-operator
+      sourceRef:
+        kind: HelmRepository
+        name: operator-hub
+        namespace: flux-system
+  interval: 50m

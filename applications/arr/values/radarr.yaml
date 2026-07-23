@@ -1,0 +1,39 @@
+gateway:
+  hosts:
+    - name: radarr
+      hostnames:
+        - rad.arr.tarantini.io
+      port: 7878
+volumes:
+  radarr-conf: pvc
+  media-1: pvc
+  media-2: pvc
+  media-3: pvc
+  movies: pvc
+  usenet: pvc
+  torrent: pvc
+services:
+  radarr:
+    ports:
+      http: 7878
+containers:
+  radarr:
+    image:
+      repository: linuxserver/radarr
+    ports:
+      - name: http
+        port: 7878
+    mounts:
+      pvc:
+        radarr-conf: /config
+        media-1: /data/media
+        media-2: /adddata/media
+        media-3: /moredata/media
+        movies: /barad-dur/movies
+        usenet: /mnt/downloads
+        torrent: /mnt/torrents
+    env:
+      values:
+        TZ: America/Chicago
+        STRIPTRACKS_ARGS: --audio :org:eng --subs :eng
+        DOCKER_MODS: linuxserver/mods:radarr-striptracks

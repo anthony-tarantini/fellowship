@@ -1,0 +1,35 @@
+gateway:
+  hosts:
+    - name: lidarr
+      hostnames:
+        - lid.arr.tarantini.io
+      port: 8686
+volumes:
+  lidarr-conf: pvc
+  media-1: pvc
+  media-2: pvc
+  media-3: pvc
+  usenet: pvc
+  torrent: pvc
+services:
+  lidarr:
+    ports:
+      http: 8686
+containers:
+  lidarr:
+    image:
+      repository: linuxserver/lidarr
+    ports:
+      - name: http
+        port: 8686
+    mounts:
+      pvc:
+        lidarr-conf: /config
+        media-1: /data/media
+        media-2: /adddata/media
+        media-3: /moredata/media
+        usenet: /mnt/downloads
+        torrent: /mnt/torrents
+    env:
+      values:
+        TZ: America/Chicago

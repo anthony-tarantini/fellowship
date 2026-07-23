@@ -1,0 +1,48 @@
+gateway:
+  hosts:
+    - name: bookorbit
+      hostnames:
+        - orbit.books.tarantini.io
+      port: 3000
+podSecurityContext:
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  fsGroupChangePolicy: OnRootMismatch
+volumes:
+  data: pvc
+  dock: pvc
+  books: pvc
+services:
+  bookorbit:
+    ports:
+      http: 3000
+containers:
+  backend:
+    ports:
+      - name: http
+        port: 3000
+    image:
+      repository: ghcr.io/bookorbit/bookorbit
+    mounts:
+      pvc:
+        data: /data
+        books: /books
+        dock: /dock
+    env:
+      values:
+        TZ: "America/Chicago"
+        NODE_ENV: production
+        APP_URL: https://orbit.books.tarantini.io
+        BOOKS_HOST_PATH: /books
+        BOOK_DOCK_PATH: /dock
+        POSTGRES_HOST: bookorbit-rw
+        POSTGRES_DB: bookorbit
+        LOG_LEVEL: debug
+      secrets:
+        postgres:
+          POSTGRES_USER: username
+          POSTGRES_PASSWORD: password
+        app:
+          JWT_SECRET: jwt-secret
+          SETUP_BOOTSTRAP_TOKEN: bootstrap-token

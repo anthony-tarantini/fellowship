@@ -1,0 +1,25 @@
+gateway:
+  hosts:
+    - name: actual
+      hostnames:
+        - budget.tarantini.io
+      port: 5006
+volumes:
+  data: pvc
+services:
+  actual:
+    ports:
+      http: 5006
+containers:
+  actual:
+    image:
+      repository: ghcr.io/actualbudget/actual
+    ports:
+      - name: http
+        port: 5006
+    mounts:
+      pvc:
+        data: /data
+    env:
+      values:
+        ACTUAL_PORT: 5006

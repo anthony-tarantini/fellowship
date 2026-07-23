@@ -1,0 +1,59 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: immich
+spec:
+  monitoring:
+    enablePodMonitor: true
+  imageName: ghcr.io/tensorchord/cloudnative-pgvecto.rs:16-v0.3.0
+  postgresql:
+    shared_preload_libraries:
+      - "vectors.so"
+  instances: 1
+  bootstrap:
+    initdb:
+      database: immich
+      owner: immich
+      postInitSQL:
+        - ALTER SYSTEM SET search_path TO "$user", public, vectors;
+        - CREATE EXTENSION IF NOT EXISTS "vectors";
+  managed:
+    services:
+      disabledDefaultServices: [ "r", "ro" ]
+    roles:
+      - name: immich
+        ensure: present
+        login: true
+        superuser: true
+        passwordSecret:
+          name: postgres
+  storage:
+    storageClass: orthanc-retain
+    size: 10Gi
+  backup:
+    barmanObjectStore:
+      destinationPath: s3://pgbackup/
+      endpointURL: http://10.5.1.48:9000
+      s3Credentials:
+        accessKeyId:
+          name: shire-minio
+          key: access-key-id
+        secretAccessKey:
+          name: shire-minio
+          key: secret-access-key
+      wal:
+        compression: gzip
+    retentionPolicy: "7d"
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: immich-cnpg
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: postgres-cloudnative-pg-edit
+subjects:
+  - kind: ServiceAccount
+    name: immich-rw
+    namespace: immich

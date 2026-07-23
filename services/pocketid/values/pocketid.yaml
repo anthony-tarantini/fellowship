@@ -1,0 +1,38 @@
+gateway:
+  hosts:
+    - name: pocketid
+      hostnames:
+        - auth.tarantini.io
+      port: 1411
+volumes:
+  data: pvc
+services:
+  pocketid:
+    ports:
+      http: 1411
+containers:
+  pocketid:
+    image:
+      repository: ghcr.io/pocket-id/pocket-id
+    ports:
+      - name: http
+        port: 1411
+    mounts:
+      pvc:
+        data: /app/data
+    env:
+      values:
+        APP_NAME: "Homelab Auth"
+        TRUST_PROXY: "true"
+        APP_URL: "https://auth.tarantini.io"
+        SMTP_PORT: "587"
+        SMTP_TLS: "starttls"
+        EMAIL_ONE_TIME_ACCESS_ENABLED: "true"
+      secrets:
+        smtp:
+          SMTP_HOST: host
+          SMTP_FROM: user
+          SMTP_USER: user
+          SMTP_PASSWORD: password
+        maxmind:
+          MAXMIND_LICENSE_KEY: license-key

@@ -1,0 +1,44 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: socrates
+spec:
+  instances: 1
+  monitoring:
+    enablePodMonitor: true
+  # Custom PG18 operand with pgvector baked in (deploy/kubernetes/Dockerfile.postgres
+  # in the socrates repo). The declarative image-volume extensions model needs k8s
+  # >= 1.33; this cluster is 1.32. Revert to spec.postgresql.extensions once upgraded.
+  imageName: git.tarantini.io/tony/socrates-postgres:18-pgvector
+  imagePullSecrets:
+    - name: gitea-registry-creds
+  bootstrap:
+    initdb:
+      database: socrates
+      owner: socrates
+  managed:
+    services:
+      disabledDefaultServices: [ "r", "ro" ]
+    roles:
+      - name: socrates
+        ensure: present
+        login: true
+        superuser: true
+        passwordSecret:
+          name: postgres
+  storage:
+    storageClass: orthanc-retain
+    size: 10Gi
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: socrates-cnpg
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: postgres-cloudnative-pg-edit
+subjects:
+  - kind: ServiceAccount
+    name: socrates-rw
+    namespace: socrates

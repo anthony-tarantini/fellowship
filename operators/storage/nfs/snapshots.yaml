@@ -1,0 +1,12 @@
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: orthanc-snapshot
+  annotations:
+    snapshot.storage.kubernetes.io/is-default-class: "true"
+driver: nfs.csi.k8s.io
+deletionPolicy: Delete
+parameters:
+  server: 10.5.1.6
+  share: /volume1/fellowship
+  subDir: ${pvc.metadata.namespace}/${pvc.metadata.name}

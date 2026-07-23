@@ -1,0 +1,19 @@
+runner:
+  labels:
+    - "docker:docker://docker.gitea.com/runner-images:ubuntu-24.04"
+
+cache:
+  enabled: true
+  dir: /data/actcache
+  host: runner-docker.gitea.svc.cluster.local
+  port: 8088
+
+container:
+  privileged: true
+  docker_host: "tcp://localhost:2375"
+  require_docker: true
+  docker_timeout: 2m
+  workdir_parent: data/workspace
+  bind_workdir: true
+  valid_volumes:
+    - "/data/**"

@@ -1,0 +1,27 @@
+ingress:
+  enabled: false
+service:
+  ports:
+    http: 3000
+containers:
+  power-tools:
+    image:
+      repository: ghcr.io/varun-raj/immich-power-tools
+    ports:
+      - name: http
+        port: 3000
+    env:
+      values:
+        IMMICH_URL: http://immich-server:2283
+        EXTERNAL_IMMICH_URL: https://photos.tarantini.io
+      secrets:
+        postgres:
+          DB_USERNAME: username
+          DB_PASSWORD: password
+          DB_HOST: host
+          DB_PORT: port
+          DB_DATABASE_NAME: database
+        credentials:
+          GOOGLE_MAPS_API_KEY: maps
+          GEMINI_API_KEY: gemini
+          IMMICH_API_KEY: api-key

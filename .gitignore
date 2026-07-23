@@ -1,0 +1,7 @@
+*.ignore.yaml
+.env
+.envrc
+*.tgz
+.idea/
+.DS_Store
+.vscode/

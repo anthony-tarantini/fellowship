@@ -1,0 +1,52 @@
+gateway:
+  hosts:
+    - name: roms
+      hostnames:
+        - roms.tarantini.io
+      port: 8080
+volumes:
+  resources: pvc
+  cache: pvc
+  library: pvc
+  assets: pvc
+  config: pvc
+containers:
+  roms:
+    image:
+      repository: rommapp/romm
+    mounts:
+      pvc:
+        resources: /romm/resources
+        cache: /redis-data
+        library: /romm/library
+        assets: /romm/assets
+        config: /romm/config
+    env:
+      values:
+        DB_HOST: mariadb
+        OIDC_ENABLED: true
+        OIDC_PROVIDER: pocketid
+        OIDC_REDIRECT_URI: https://roms.tarantini.io/api/oauth/openid
+        OIDC_SERVER_APPLICATION_URL: https://auth.tarantini.io
+      secrets:
+        environment:
+          IGDB_CLIENT_ID: igdb-id
+          IGDB_CLIENT_SECRET: igdb-secret
+          ROMM_AUTH_SECRET_KEY: auth-secret
+          STEAMGRIDDB_API_KEY: steam-key
+          SCREENSCRAPER_USER: screen-user
+          SCREENSCRAPER_PASSWORD: screen-password
+          RETROACHIEVEMENTS_API_KEY: retro-key
+        database:
+          DB_NAME: name
+          DB_USER: user
+          DB_PASSWD: password
+        oidc:
+          OIDC_CLIENT_ID: client-id
+          OIDC_CLIENT_SECRET: client-secret
+    ports:
+      - name: http
+        port: 8080
+service:
+  ports:
+    http: 8080

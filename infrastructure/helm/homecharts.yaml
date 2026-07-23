@@ -1,0 +1,7 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: HelmRepository
+metadata:
+  name: homecharts
+spec:
+  interval: 5m
+  url: https://charts.gabe565.com

@@ -1,0 +1,46 @@
+gateway:
+  hosts:
+    - name: sparkyfit
+      hostnames:
+        - fitness.tarantini.io
+      port: 80
+services:
+  sparkyfit:
+    ports:
+      http: 80
+containers:
+  frontend:
+    image:
+      repository: codewithcj/sparkyfitness
+    ports:
+      - name: http
+        port: 80
+    env:
+      values:
+        SPARKY_FITNESS_SERVER_HOST: localhost
+        SPARKY_FITNESS_SERVER_PORT: "3010"
+  server:
+    image:
+      repository: codewithcj/sparkyfitness_server
+    env:
+      secrets:
+        sparky-pg:
+          SPARKY_FITNESS_DB_USER: username
+          SPARKY_FITNESS_DB_PASSWORD: password
+          SPARKY_FITNESS_DB_HOST: host
+          SPARKY_FITNESS_DB_PORT: port
+          SPARKY_FITNESS_APP_DB_USER: username
+          SPARKY_FITNESS_APP_DB_PASSWORD: password
+          SPARKY_FITNESS_APP_DB_HOST: host
+          SPARKY_FITNESS_APP_DB_PORT: port
+        sparky-env:
+          SPARKY_FITNESS_API_ENCRYPTION_KEY: encryption-key
+          BETTER_AUTH_SECRET: better-auth-secret
+      values:
+        TZ: America/Chicago
+        SPARKY_FITNESS_LOG_LEVEL: DEBUG
+        SPARKY_FITNESS_DB_NAME: sparky
+        SPARKY_FITNESS_FRONTEND_URL: https://fitness.tarantini.io
+        BETTER_AUTH_URL: https://fitness.tarantini.io
+        SPARKY_FITNESS_DISABLE_SIGNUP: false
+        SPARKY_FITNESS_ADMIN_EMAIL: tony@tarantini.io

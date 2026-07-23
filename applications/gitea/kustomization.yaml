@@ -1,0 +1,37 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: gitea
+resources:
+  - namespace.yaml
+  - secrets
+  - cache.yaml
+  - cluster.yaml
+  - pvc.yaml
+  - release.yaml
+  - actions.yaml
+configMapGenerator:
+  - name: values
+    files:
+      - values/gitea.yaml
+      - values/runner-one.yaml
+      - values/runner-two.yaml
+      - values/runner-docker.yaml
+      - values/runner-go-one.yaml
+      - values/runner-go-two.yaml
+  - name: runner-one-config
+    files:
+      - config/runner-one.yaml
+  - name: runner-two-config
+    files:
+      - config/runner-two.yaml
+  - name: runner-docker-config
+    files:
+      - config/runner-docker.yaml
+  - name: runner-go-one-config
+    files:
+      - config/runner-go-one.yaml
+  - name: runner-go-two-config
+    files:
+      - config/runner-go-two.yaml
+generatorOptions:
+  disableNameSuffixHash: true

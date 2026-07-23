@@ -1,0 +1,13 @@
+ingress:
+  enabled: false
+env:
+  remote_redis_url: redis://plane-cache:6379/0
+  aws_s3_endpoint_url: https://buckets.dev.tarantini.io
+redis:
+  local_setup: false
+postgres:
+  local_setup: false
+minio:
+  storageClass: orthanc-retain
+rabbitmq:
+  storageClass: orthanc-delete

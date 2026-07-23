@@ -1,0 +1,26 @@
+gateway:
+  hosts:
+    - name: gopeed
+      hostnames:
+        - downloads.tarantini.io
+      port: 9999
+volumes:
+  downloads: pvc
+  config: pvc
+containers:
+  beaver:
+    image:
+      repository: liwei2633/gopeed
+    mounts:
+      pvc:
+        downloads: /app/Downloads
+        config: /app/storage
+    env:
+      values:
+        TZ: America/Chicago
+    ports:
+      - name: gopeed
+        port: 9999
+service:
+  ports:
+    gopeed: 9999

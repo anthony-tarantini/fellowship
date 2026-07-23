@@ -1,0 +1,21 @@
+gateway:
+  enabled: true
+  hosts:
+    - name: capacitor
+      hostname: gitops.monitoring.tarantini.io
+      port: 9000
+containers:
+  - name: capacitor
+    env:
+      values:
+        TZ: America/Chicago
+    image:
+      repository: ghcr.io/gimlet-io/capacitor
+      tag: v0.4.8
+    ports:
+      - name: capacitor
+        port: 9000
+service:
+  ports:
+    capacitor: 9000
+role: capacitor

@@ -1,0 +1,39 @@
+env:
+  TZ: "America/Chicago"
+  REDIS_HOSTNAME: immich-cache
+  DB_HOSTNAME:
+    secretKeyRef:
+      name: postgres
+      key: "host"
+  DB_PORT:
+    secretKeyRef:
+      name: postgres
+      key: "port"
+  DB_DATABASE_NAME:
+    secretKeyRef:
+      name: postgres
+      key: "database"
+  DB_USERNAME:
+    secretKeyRef:
+      name: postgres
+      key: "username"
+  DB_PASSWORD:
+    secretKeyRef:
+      name: postgres
+      key: "password"
+immich:
+  persistence:
+    library:
+      existingClaim: "library"
+machine-learning:
+  persistence:
+    cache:
+      enabled: "true"
+      type: pvc
+      storageClass: "orthanc-delete"
+      size: "10Gi"
+server:
+  persistence:
+    external:
+      enabled: true
+      existingClaim: "google-photos"

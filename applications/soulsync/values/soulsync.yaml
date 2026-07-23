@@ -1,0 +1,43 @@
+gateway:
+  hosts:
+    - name: soulsync
+      hostnames:
+        - music.tarantini.io
+      port: 8008
+volumes:
+  config: pvc
+  data: pvc
+  music: pvc
+  downloads: pvc
+services:
+  soulsync:
+    ports:
+      http: 8008
+containers:
+  backend:
+    image:
+      repository: ghcr.io/nezreka/soulsync
+      tag: dev
+    ports:
+      - name: http
+        port: 8008
+    mounts:
+      pvc:
+        config: /app/config
+        data: /app/data
+        music: /app/Transfer
+        downloads: /app/downloads
+    env:
+      values:
+        TZ: "America/Chicago"
+        PYTHONPATH: "/app"
+        SOULSYNC_CONFIG_PATH: "/app/config/config.json"
+        PUID: "1000"
+        PGID: "1000"
+        UMASK: "022"
+      secrets:
+        app:
+          DEEZER_ARL: deezer-arl
+          LASTFM_API_KEY: lastfm-api-key
+          LASTFM_API_SECRET: lastfm-api-secret
+          MUSICBRAINZ_USER_AGENT: musicbrainz-user-agent

@@ -1,0 +1,39 @@
+gateway:
+  hosts:
+    - name: minuspod
+      hostnames:
+        - podcasts.tarantini.io
+      port: 8000
+volumes:
+  data: pvc
+services:
+  minuspod:
+    ports:
+      http: 8000
+containers:
+  backend:
+    ports:
+      - name: http
+        port: 8000
+    image:
+      repository: ttlequals0/minuspod
+    mounts:
+      pvc:
+        data: /app/data
+    env:
+      values:
+        TZ: "America/Chicago"
+        LLM_PROVIDER: openai-compatible
+        OPENAI_BASE_URL: http://10.5.1.136:1234/v1
+        OPENAI_MODEL: gemma-4-12b-it
+        BASE_URL: https://podcasts.tarantini.io
+        WHISPER_BACKEND: openai-api
+        WHISPER_API_BASE_URL: http://10.5.1.136:8765/v1
+        WHISPER_API_MODEL: whisper-large-v3-turbo
+        LOG_FORMAT: json
+        MINUSPOD_TRUSTED_PROXY_COUNT: 1
+      secrets:
+        app:
+          PODCAST_INDEX_API_KEY: index-api-key
+          PODCAST_INDEX_API_SECRET: index-api-secret
+          MINUSPOD_MASTER_PASSPHRASE: passphrase

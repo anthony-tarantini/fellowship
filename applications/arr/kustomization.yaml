@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: arr
+resources:
+  - namespace.yaml
+  - secrets.yaml
+  - media-volumes.yaml
+  - pvcs.yaml
+  - prowlarr.yaml
+  - sonarr.yaml
+  - radarr.yaml
+  - lidarr.yaml
+  - bazarr.yaml
+  - houndarr.yaml
+configMapGenerator:
+  - name: values
+    files:
+      - values/prowlarr.yaml
+      - values/sonarr.yaml
+      - values/radarr.yaml
+      - values/lidarr.yaml
+      - values/bazarr.yaml
+      - values/houndarr.yaml
+generatorOptions:
+  disableNameSuffixHash: true

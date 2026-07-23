@@ -1,0 +1,119 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: runner-one
+spec:
+  releaseName: runner-one
+  chart:
+    spec:
+      chart: fellowship
+      version: 4.0.2
+      sourceRef:
+        kind: HelmRepository
+        name: homelab
+        namespace: flux-system
+  interval: 45s
+  values:
+    tags:
+      docker: dind
+      runner-one: latest
+  valuesFrom:
+    - kind: ConfigMap
+      name: values
+      valuesKey: runner-one.yaml
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: runner-two
+spec:
+  releaseName: runner-two
+  chart:
+    spec:
+      chart: fellowship
+      version: 4.0.2
+      sourceRef:
+        kind: HelmRepository
+        name: homelab
+        namespace: flux-system
+  interval: 45s
+  values:
+    tags:
+      docker: dind
+      runner-two: latest
+  valuesFrom:
+    - kind: ConfigMap
+      name: values
+      valuesKey: runner-two.yaml
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: runner-docker
+spec:
+  releaseName: runner-docker
+  chart:
+    spec:
+      chart: fellowship
+      version: 4.0.2
+      sourceRef:
+        kind: HelmRepository
+        name: homelab
+        namespace: flux-system
+  interval: 45s
+  values:
+    tags:
+      runner-docker: latest
+      docker: dind
+  valuesFrom:
+    - kind: ConfigMap
+      name: values
+      valuesKey: runner-docker.yaml
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: runner-go-one
+spec:
+  releaseName: runner-go-one
+  chart:
+    spec:
+      chart: fellowship
+      version: 4.0.2
+      sourceRef:
+        kind: HelmRepository
+        name: homelab
+        namespace: flux-system
+  interval: 45s
+  values:
+    tags:
+      runner-go-one: latest
+      docker: dind
+  valuesFrom:
+    - kind: ConfigMap
+      name: values
+      valuesKey: runner-go-one.yaml
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: runner-go-two
+spec:
+  releaseName: runner-go-two
+  chart:
+    spec:
+      chart: fellowship
+      version: 4.0.2
+      sourceRef:
+        kind: HelmRepository
+        name: homelab
+        namespace: flux-system
+  interval: 45s
+  values:
+    tags:
+      runner-go-two: latest
+      docker: dind
+  valuesFrom:
+    - kind: ConfigMap
+      name: values
+      valuesKey: runner-go-two.yaml

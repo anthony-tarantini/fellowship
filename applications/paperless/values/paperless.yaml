@@ -1,0 +1,70 @@
+gateway:
+  enabled: false
+volumes:
+  data: pvc
+  media: pvc
+  export: pvc
+  consume: pvc
+service:
+  ports:
+    paperless: 8000
+    tika: 9998
+    gotenborg: 3000
+containers:
+  tika:
+    image:
+      repository: apache/tika
+    ports:
+      - name: tika
+        port: 9998
+  gotenberg:
+    image:
+      repository: gotenberg/gotenberg
+    ports:
+      - name: gotenberg
+        port: 3000
+  paperless:
+    image:
+      repository: ghcr.io/paperless-ngx/paperless-ngx
+    mounts:
+      pvc:
+        data: /usr/src/paperless/data
+        media: /usr/src/paperless/media
+        export: /usr/src/paperless/export
+        consume: /usr/src/paperless/consume
+    ports:
+      - name: paperless
+        port: 8000
+    env:
+      values:
+        PAPERLESS_TIME_ZONE: "America/Chicago"
+        PAPERLESS_PORT: "8000"
+        PAPERLESS_URL: "https://documents.tarantini.io"
+        PAPERLESS_APP_TITLE: "Homelab Documents"
+        PAPERLESS_EMAIL_PORT: "587"
+        PAPERLESS_EMAIL_USE_TLS: "true"
+        PAPERLESS_REDIS: "redis://cache:6379"
+        PAPERLESS_APPS: "allauth.socialaccount.providers.openid_connect"
+        PAPERLESS_DISABLE_REGULAR_LOGIN: "true"
+        PAPERLESS_REDIRECT_LOGIN_TO_SSO: "true"
+        PAPERLESS_TIKA_ENABLED: "true"
+        PAPERLESS_TIKA_ENDPOINT: "http://localhost:9998"
+        PAPERLESS_TIKA_GOTENBERG_ENDPOINT: "http://localhost:3001"
+      secrets:
+        oidc:
+          PAPERLESS_SOCIALACCOUNT_PROVIDERS: all-auth
+        smtp:
+          PAPERLESS_EMAIL_HOST: host
+          PAPERLESS_EMAIL_FROM: user
+          PAPERLESS_EMAIL_HOST_USER: user
+          PAPERLESS_EMAIL_HOST_PASSWORD: password
+        postgres:
+          PAPERLESS_DBHOST: host
+          PAPERLESS_DBPORT: port
+          PAPERLESS_DBUSER: username
+          PAPERLESS_DBPASS: password
+        environment:
+          PAPERLESS_SECRET_KEY: secret-key
+          PAPERLESS_ADMIN_USER: admin-user
+          PAPERLESS_ADMIN_MAIL: admin-email
+          PAPERLESS_ADMIN_PASSWORD: admin-password

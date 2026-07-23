@@ -1,0 +1,23 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - actual
+  - arr
+  - bookorbit
+  - colanode
+  - fitness
+  - gitea
+  - glance
+  - gopeed
+  - hoarder
+  - minuspod
+  - jellyseerr
+  - mealie
+  - roms
+  - paperless
+#  - openui
+  - slskd
+  - socrates
+  - soulsync
+  - trilium
+  - vaultwarden

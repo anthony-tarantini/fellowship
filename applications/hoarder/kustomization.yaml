@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: hoarder
+resources:
+  - namespace.yaml
+  - secrets.yaml
+  - web.yaml
+  - chrome.yaml
+  - meilisearch.yaml
+  - route.yaml

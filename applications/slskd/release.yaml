@@ -1,0 +1,22 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: slskd
+spec:
+  releaseName: slskd
+  chart:
+    spec:
+      chart: fellowship
+      version: 4.0.3
+      sourceRef:
+        kind: HelmRepository
+        name: homelab
+        namespace: flux-system
+  interval: 50m
+  values:
+    tags:
+      slskd: latest
+  valuesFrom:
+    - kind: ConfigMap
+      name: values
+      valuesKey: slskd.yaml

@@ -1,0 +1,108 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    "app.kubernetes.io/name": {{ .Release.Name | quote }}
+spec:
+  revisionHistoryLimit: 0
+  replicas: 1
+  strategy:
+    type: "RollingUpdate"
+  selector:
+    matchLabels:
+      "app.kubernetes.io/name": {{ .Release.Name | quote }}
+  template:
+    metadata:
+      labels:
+        "app.kubernetes.io/name": {{ .Release.Name | quote }}
+    spec:
+      serviceAccountName: {{ .Release.Name }}
+      {{- if .Values.podSecurityContext }}
+      securityContext:
+        {{ toYaml .Values.podSecurityContext | nindent 8 }}
+      {{ end }}
+      {{- if .Values.imagePullSecret }}
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecret }}
+      {{ end }}
+      containers:
+      {{- range $name, $container := .Values.containers}}
+        - name: {{$name}}
+          {{with $container}}
+          image: "{{ .image.repository }}:{{ get $.Values.tags $name | default "latest" }}"
+          imagePullPolicy: "Always"
+          {{ if .env }} {{ with .env }}
+          env:
+          {{ range $secret, $keys := .secrets }}{{ range $env, $ref := $keys }}
+            - name: {{ $env }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $secret }}
+                  key: {{ $ref | default $env }}
+          {{ end }}{{ end }}
+          {{ range $name, $value := .values }}
+            - name: {{ $name }}
+              value: {{ $value | quote }}
+          {{ end }}
+          {{ end }}{{ end }}
+          {{- if .command }}
+          command:
+          {{- toYaml .command | nindent 12}}
+          {{- end }}
+          {{- if .workingDirectory }}
+          workingDir:
+          {{- toYaml .workingDirectory | nindent 12}}
+          {{- end }}
+          {{- if .securityContext }}
+          securityContext:
+          {{- toYaml .securityContext | nindent 12}}
+          {{- end }}
+          {{- if .args }}
+          args:
+          {{- toYaml .args | nindent 12}}
+          {{- end }}
+          stdin: {{ .stdin | default false}}
+          tty: {{ .tty | default false}}
+          ports:
+          {{- range .ports}}
+            - name: {{ .name }}
+              containerPort: {{ .port }}
+              protocol: TCP
+          {{end}}
+          {{- with .resources }}
+          resources:
+          {{- toYaml . | nindent 12 }}
+          {{- end }}
+          {{- if .mounts }}
+          volumeMounts:
+          {{- range $volume, $value := .mounts.configMap }}
+            - name: {{ $volume }}
+              mountPath: {{ $value.path }}
+              subPath: {{ $value.key }}
+          {{- end }}
+          {{- range $volume, $value := .mounts.pvc }}
+            - name: {{ $volume }}
+              mountPath: {{ $value}}
+          {{- end }}
+          {{- end }}
+        {{- end }}
+        {{- end }}
+      {{- if $.Values.volumes }}
+      volumes:
+      {{- range $name, $type := $.Values.volumes }}
+        - name: {{ $name }}
+          {{ if eq $type "configMap"}}
+          configMap:
+            name: {{ $name }}
+          {{ else if eq $type "pvc"}}
+          persistentVolumeClaim:
+            claimName: {{ $name }}
+          {{ else if eq $type "empty"}}
+          emptyDir:
+            medium: Memory
+            sizeLimit: 1Gi
+          {{end}}
+      {{- end }}
+      {{- end }}

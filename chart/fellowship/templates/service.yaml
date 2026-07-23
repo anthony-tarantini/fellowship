@@ -1,0 +1,21 @@
+{{- range $name, $value := .Values.services }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  namespace: {{ $.Release.Namespace }}
+  labels:
+    "app.kubernetes.io/name": {{ $name | quote }}
+    "app.kubernetes.io/part-of": {{ $.Release.Name | quote }}
+spec:
+  type: {{ $value.type | default "ClusterIP" }}
+  ports:
+    {{ range $name, $port := $value.ports }}
+    - port: {{ $port }}
+      targetPort: {{ $port }}
+      protocol: TCP
+      name: {{ $name }}
+    {{ end }}
+  selector:
+    "app.kubernetes.io/name": {{ $name | quote }}
+  {{- end }}

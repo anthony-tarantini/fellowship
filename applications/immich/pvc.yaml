@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: library
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "orthanc-retain"
+  resources:
+    requests:
+      storage: 500Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: google-photos
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "orthanc-retain"
+  resources:
+    requests:
+      storage: 50Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: proxy
+spec:
+  accessModes:
+    - ReadWriteMany
+  storageClassName: "orthanc-retain"
+  resources:
+    requests:
+      storage: 1Gi

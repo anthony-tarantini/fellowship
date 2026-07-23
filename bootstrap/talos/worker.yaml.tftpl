@@ -1,0 +1,10 @@
+machine:
+  install:
+    disk: /dev/sda
+    extensions:
+      - image: ghcr.io/siderolabs/qemu-guest-agent:9.2.0
+  network:
+    hostname: ${hostname}
+  nodeLabels:
+    topology.kubernetes.io/region: ${region}
+    topology.kubernetes.io/zone: ${zone}

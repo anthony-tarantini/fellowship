@@ -1,0 +1,11 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: socrates
+spec:
+  name: socrates
+  owner: socrates
+  cluster:
+    name: socrates
+  extensions:
+    - name: vector

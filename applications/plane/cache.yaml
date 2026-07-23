@@ -1,0 +1,16 @@
+apiVersion: redis.redis.opstreelabs.in/v1beta1
+kind: Redis
+metadata:
+  name: plane-cache
+spec:
+  kubernetesConfig:
+    image: valkey/valkey:8.1-alpine
+    imagePullPolicy: Always
+  storage:
+    volumeClaimTemplate:
+      spec:
+        storageClassName: orthanc-delete
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 500Mi

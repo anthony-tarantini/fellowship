@@ -1,0 +1,43 @@
+gateway:
+  hosts:
+    - name: openui
+      hostnames:
+        - assistant.ai.tarantini.io
+        - assistant.tarantini.io
+      port: 8080
+services:
+  openui:
+    ports:
+      http: 8080
+volumes:
+  data: pvc
+imagePullSecrets:
+  - name: gitea-registry-creds
+containers:
+  openui:
+    image:
+      repository: ghcr.io/open-webui/open-webui
+    mounts:
+      pvc:
+        data: /data
+    env:
+      values:
+        ENV: dev
+        ENABLE_REALTIME_CHAT_SAVE: true
+        ENABLE_OAUTH_SIGNUP: true
+        OAUTH_MERGE_ACCOUNTS_BY_EMAIL: true
+        WEBUI_NAME: Homelab Assistant
+        CUSTOM_NAME: assistant.ai.tarantini.io
+        OAUTH_PROVIDER_NAME: PocketID
+      secrets:
+        environment:
+          OPEN_API_BASE_URL: open-api-base-url
+        oidc:
+          OAUTH_CLIENT_ID: client-id
+          OAUTH_CLIENT_SECRET: client-secret
+          OPENID_PROVIDER_URL: configuration-url
+    ports:
+      - name: http
+        port: 8080
+  socrates:
+

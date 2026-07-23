@@ -1,0 +1,47 @@
+gateway:
+  enabled: false
+containers:
+  frontend:
+    image:
+      repository: ghcr.io/colanode/web
+    ports:
+      - name: colanode
+        port: 80
+  server:
+    ports:
+      - name: api
+        port: 3000
+    env:
+      values:
+        TZ: America/Chicago
+        NODE_ENV: production
+        SERVER_NAME: Colanode
+        SERVER_MODE: standalone
+        SERVER_CORS_ORIGIN: '*'
+        REDIS_DB: 0
+        REDIS_URL: redis://colanode-cache:6379/0
+        STORAGE_S3_BUCKET: colanode
+        STORAGE_S3_REGION: shire
+        STORAGE_S3_FORCE_PATH_STYLE: true
+        SMTP_ENABLED: true
+        SMTP_EMAIL_FROM: 'homelab@tarantini.io'
+        SMTP_EMAIL_FROM_NAME: 'Colanode'
+        SMTP_PORT: 587
+        POSTGRES_SSL_REJECT_UNAUTHORIZED: 'false'
+      secrets:
+        smtp:
+          SMTP_HOST: host
+          SMTP_USER: user
+          SMTP_PASSWORD: password
+        postgres:
+          POSTGRES_URL: url
+        shire-minio:
+          STORAGE_S3_ENDPOINT: url
+          STORAGE_S3_ACCESS_KEY: access-key-id
+          STORAGE_S3_SECRET_KEY: secret-access-key
+    image:
+      repository: ghcr.io/colanode/server
+service:
+  ports:
+    colanode: 80
+    api: 3000

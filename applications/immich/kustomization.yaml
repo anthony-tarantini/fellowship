@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: immich
+resources:
+  - namespace.yaml
+  - secrets.yaml
+  - cluster.yaml
+  - cache.yaml
+  - pvc.yaml
+  - immich.yaml
+  - tools.yaml
+  - proxy.yaml
+  - routes.yaml
+configMapGenerator:
+  - name: values
+    files:
+      - values/immich.yaml
+      - values/proxy.yaml
+      - values/tools.yaml
+generatorOptions:
+  disableNameSuffixHash: true

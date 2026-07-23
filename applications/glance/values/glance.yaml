@@ -1,0 +1,31 @@
+gateway:
+  hosts:
+    - name: glance
+      hostnames:
+        - dash.tarantini.io
+        - dashboard.tarantini.io
+      port: 8080
+volumes:
+  data: pvc
+  assets: pvc
+containers:
+  glance:
+    env:
+      values:
+        TZ: America/Chicago
+      secrets:
+        pihole:
+          PIHOLE_TOKEN: token
+    image:
+      repository: glanceapp/glance
+    ports:
+      - name: glance
+        port: 8080
+    mounts:
+      pvc:
+        assets: /home/user/assets
+        data: /app/config
+services:
+  glance:
+    ports:
+      glance: 8080

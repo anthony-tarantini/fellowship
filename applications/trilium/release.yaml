@@ -1,0 +1,25 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: trilium
+spec:
+  releaseName: trilium
+  chart:
+    spec:
+      chart: trilium
+      sourceRef:
+        kind: HelmRepository
+        name: trilium
+        namespace: flux-system
+  interval: 45s
+  values:
+    controllers:
+      main:
+        containers:
+          trilium:
+            image:
+              tag: latest
+  valuesFrom:
+    - kind: ConfigMap
+      name: values
+      valuesKey: trilium.yaml
